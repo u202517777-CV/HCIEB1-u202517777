@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BiblioGo - Gestión de Biblioteca y Salas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Controladores de vista en CSS puro (garantiza navegación en cualquier entorno) -->
+  <input type="radio" name="vista" id="tab-inicio" class="tab-radio" checked>
+  <input type="radio" name="vista" id="tab-explorar" class="tab-radio">
+  <input type="radio" name="vista" id="tab-solicitudes" class="tab-radio">
+  <input type="radio" name="vista" id="tab-reserva" class="tab-radio">
+
+  <!-- Barra de navegación superior -->
+  <header class="navbar">
+    <div class="nav-container">
+      <label for="tab-inicio" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        </span>
+        <span class="brand-name">Biblio<span class="brand-accent">Go</span></span>
+      </label>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <label for="tab-inicio" class="nav-btn lbl-inicio">Inicio</label>
+        <label for="tab-explorar" class="nav-btn lbl-explorar">Explorar</label>
+        <label for="tab-solicitudes" class="nav-btn lbl-solicitudes">Mis solicitudes</label>
+        <label for="tab-reserva" class="nav-btn lbl-reserva">Reserva</label>
+      </nav>
+
+      <label for="tab-reserva" class="nav-help">Nueva solicitud</label>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ==========================================
+         VISTA 1: INICIO (Disponibilidad de salas por edad y hora)
+         ========================================== -->
+    <section id="vista-inicio" class="view">
+      <div class="page-header">
+        <span class="eyebrow">RED DE BIBLIOTECAS</span>
+        <h1>Disponibilidad de Salas</h1>
+        <p class="subtitle">Consulta espacios disponibles según rango de edad, sede y franja horaria.</p>
+      </div>
+
+      <div class="section-block">
+        <div class="section-meta">
+          <div>
+            <h2>Sala recomendada</h2>
+            <p class="meta-date">Lunes, 07 dic 2026 • Sede San Isidro</p>
+          </div>
+          <span class="meta-tag">1 opción</span>
+        </div>
+
+        <article class="card featured-card">
+          <div class="card-visual-area">
+            <span class="badge-pill">● Ideal para lectura silenciosa</span>
+            <span class="age-pill">Mayores de 18 años</span>
+          </div>
+
+          <div class="card-body">
+            <span class="eyebrow">SALA PRINCIPAL • SEDE SAN ISIDRO</span>
+            <h3>Hemeroteca y Estudio - Piso 2</h3>
+            <p class="card-desc">Apta para investigadores y universitarios. 1 a 25 personas | Ambiente climatizado.</p>
+            
+            <div class="card-footer-info">
+              <div>
+                <span class="label-mini">RANGO DE HORA</span>
+                <p class="time-text">09:00 – 13:00</p>
+              </div>
+              <span class="status-available">● Disponible</span>
+            </div>
+
+            <label for="tab-reserva" class="btn-primary btn-precarga"
+              data-nombre="Hemeroteca y Estudio - Piso 2"
+              data-tipo="Sala"
+              data-edad="Mayores de 18 años"
+              data-sede="San Isidro">
+              Elegir horario →
+            </label>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-meta">
+        <div>
+          <h2>Salas por rango de edad</h2>
+          <p class="meta-date">Selecciona según el perfil del lector</p>
+        </div>
+        <span class="meta-tag">2 zonas</span>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-body">
+            <div class="card-top-row">
+              <span class="badge-pill">● Menores de 18 años</span>
+              <span class="status-available">● Disponible</span>
+            </div>
+            <span class="eyebrow">ZONA INFANTIL Y JUVENIL • SEDE SAN MIGUEL</span>
+            <h3>Sala Creativa Arcoíris</h3>
+            <p class="card-desc">Lectura escolar y talleres guiados. Aforo máximo 15 lectores.</p>
+            <div class="card-footer-info">
+              <div>
+                <span class="label-mini">RANGO DE HORA</span>
+                <p class="time-text">10:00 – 17:00</p>
+              </div>
+              <span class="meta-tag">Sede San Miguel</span>
+            </div>
+            <label for="tab-reserva" class="btn-primary btn-precarga"
+              data-nombre="Sala Creativa Arcoíris"
+              data-tipo="Sala"
+              data-edad="Menores de 18 años"
+              data-sede="San Miguel">
+              Reservar sala →
+            </label>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <div class="card-top-row">
+              <span class="badge-pill">● Mayores de 18 años</span>
+              <span class="status-available">● Disponible</span>
+            </div>
+            <span class="eyebrow">ZONA UNIVERSITARIA • SEDE SJL</span>
+            <h3>Sala Colaborativa Grupal B</h3>
+            <p class="card-desc">Mesas de trabajo grupal con pizarra acrílica y puntos de red.</p>
+            <div class="card-footer-info">
+              <div>
+                <span class="label-mini">RANGO DE HORA</span>
+                <p class="time-text">14:00 – 20:00</p>
+              </div>
+              <span class="meta-tag">Sede SJL</span>
+            </div>
+            <label for="tab-reserva" class="btn-primary btn-precarga"
+              data-nombre="Sala Colaborativa Grupal B"
+              data-tipo="Sala"
+              data-edad="Mayores de 18 años"
+              data-sede="SJL">
+              Reservar sala →
+            </label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         VISTA 2: EXPLORAR (Catálogo de Libros y Salas)
+         ========================================== -->
+    <section id="vista-explorar" class="view">
+      <div class="page-header">
+        <span class="eyebrow">CATÁLOGO DE BIBLIOTECA</span>
+        <h1>Explora libros y salas</h1>
+        <p class="subtitle">Filtra por tipo de recurso o rango de edad para solicitar tu préstamo.</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="filtro-categoria">TIPO DE RECURSO</label>
+          <select id="filtro-categoria">
+            <option value="todos">Todos los recursos</option>
+            <option value="Libro">Libros</option>
+            <option value="Sala">Salas</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filtro-edad">RANGO DE EDAD</label>
+          <select id="filtro-edad">
+            <option value="todos">Todos los rangos</option>
+            <option value="Menores">Menores de 18 años</option>
+            <option value="Mayores">Mayores de 18 años</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filtro-texto">BUSCAR</label>
+          <input type="text" id="filtro-texto" placeholder="Título, edición o sala...">
+        </div>
+      </div>
+
+      <!-- Contenido estático inicial + actualización dinámica por JS -->
+      <div id="grid-catalogo" class="cards-grid">
+        <article class="card">
+          <div class="card-body">
+            <div class="card-top-row">
+              <span class="badge-pill">● Mayores de 18 años</span>
+              <span class="age-pill">Sede San Isidro</span>
+            </div>
+            <span class="eyebrow">LIBRO</span>
+            <h3>Cien años de soledad • Ed. Conmemorativa</h3>
+            <p class="card-desc">Gabriel García Márquez • Estante Literatura B-12.</p>
+            <div class="card-footer-info">
+              <div>
+                <span class="label-mini">DISPONIBILIDAD</span>
+                <p class="time-text">Préstamo 7 días</p>
+              </div>
+              <span class="status-available">● Disponible</span>
+            </div>
+            <label for="tab-reserva" class="btn-primary btn-precarga"
+              data-nombre="Cien años de soledad • Ed. Conmemorativa"
+              data-tipo="Libro"
+              data-edad="Mayores de 18 años"
+              data-sede="San Isidro">
+              Solicitar →
+            </label>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <div class="card-top-row">
+              <span class="badge-pill">● Menores de 18 años</span>
+              <span class="age-pill">Sede San Miguel</span>
+            </div>
+            <span class="eyebrow">LIBRO</span>
+            <h3>El Principito • Edición Ilustrada</h3>
+            <p class="card-desc">Antoine de Saint-Exupéry • Zona Infantil A-04.</p>
+            <div class="card-footer-info">
+              <div>
+                <span class="label-mini">DISPONIBILIDAD</span>
+                <p class="time-text">Préstamo 5 días</p>
+              </div>
+              <span class="status-available">● Disponible</span>
+            </div>
+            <label for="tab-reserva" class="btn-primary btn-precarga"
+              data-nombre="El Principito • Edición Ilustrada"
+              data-tipo="Libro"
+              data-edad="Menores de 18 años"
+              data-sede="San Miguel">
+              Solicitar →
+            </label>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <div class="card-top-row">
+              <span class="badge-pill">● Mayores de 18 años</span>
+              <span class="age-pill">Sede SJL</span>
+            </div>
+            <span class="eyebrow">SALA</span>
+            <h3>Sala Colaborativa Grupal B</h3>
+            <p class="card-desc">Capacidad 8 personas • Pizarra acrílica y red.</p>
+            <div class="card-footer-info">
+              <div>
+                <span class="label-mini">DISPONIBILIDAD</span>
+                <p class="time-text">14:00 – 20:00</p>
+              </div>
+              <span class="status-available">● Disponible</span>
+            </div>
+            <label for="tab-reserva" class="btn-primary btn-precarga"
+              data-nombre="Sala Colaborativa Grupal B"
+              data-tipo="Sala"
+              data-edad="Mayores de 18 años"
+              data-sede="SJL">
+              Solicitar →
+            </label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         VISTA 3: MIS SOLICITUDES (Libro/Edición Azxx1, Sede, Estado y Acción)
+         ========================================== -->
+    <section id="vista-solicitudes" class="view">
+      <div class="page-header">
+        <span class="eyebrow">SEGUIMIENTO DE PRÉSTAMOS</span>
+        <h1>Mis solicitudes</h1>
+        <p class="subtitle">Consulta tus libros/ediciones con código correlativo, sede, estado y acciones disponibles.</p>
+      </div>
+
+      <!-- Panel dinámico de JS + fallback CSS (:target) -->
+      <div id="panel-accion-solicitud" class="card featured-card hidden" style="margin-bottom: 1.5rem;">
+        <div class="card-body" id="contenido-panel-accion"></div>
+      </div>
+
+      <div id="detalle-fallback" class="modal-panel card featured-card">
+        <div class="card-body">
+          <div class="card-top-row">
+            <span class="eyebrow" style="margin:0;">DETALLE DE SOLICITUD • Azxx1</span>
+            <a href="#cerrar" class="close-link">✕ Cerrar</a>
+          </div>
+          <h3>Clean Code • 1.ª Edición</h3>
+          <div class="ticket-box">
+            <p><strong>Código:</strong> Azxx1</p>
+            <p><strong>Sede:</strong> Sede San Isidro</p>
+            <p><strong>Estado:</strong> Pendiente</p>
+            <p><strong>Rango de edad:</strong> Mayores de 18 años</p>
+            <p><strong>Rango horario:</strong> 09:00 – 11:00</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="modificar-fallback" class="modal-panel card featured-card">
+        <div class="card-body">
+          <div class="card-top-row">
+            <span class="eyebrow" style="margin:0;">MODIFICAR SOLICITUD • Azxx1</span>
+            <a href="#cerrar" class="close-link">✕ Cancelar</a>
+          </div>
+          <h3>Clean Code • 1.ª Edición</h3>
+          <div class="grid-2" style="margin-top: 0.75rem;">
+            <div class="form-group">
+              <label>SEDE</label>
+              <select>
+                <option selected>Sede San Isidro</option>
+                <option>Sede San Miguel</option>
+                <option>Sede SJL</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>RANGO DE HORA</label>
+              <select>
+                <option selected>09:00 – 11:00</option>
+                <option>14:00 – 16:00</option>
+                <option>16:00 – 19:00</option>
+              </select>
+            </div>
+          </div>
+          <a href="#cerrar" class="btn-primary">Guardar cambios (Estado: Modificado) →</a>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Libro / Edición</th>
+              <th>Sede</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-solicitudes-body">
+            <tr>
+              <td>
+                <span class="eyebrow" style="margin-bottom:2px;">Azxx1</span>
+                <strong>Clean Code • 1.ª Edición</strong>
+              </td>
+              <td>Sede San Isidro</td>
+              <td><span class="badge-pending">● Pendiente</span></td>
+              <td>
+                <div class="action-row">
+                  <a href="#detalle-fallback" class="btn-outline">Ver detalle</a>
+                  <a href="#modificar-fallback" class="btn-primary">Modificar</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="eyebrow" style="margin-bottom:2px;">Azxx2</span>
+                <strong>Don Quijote de la Mancha • Ed. Anotada</strong>
+              </td>
+              <td>Sede San Miguel</td>
+              <td><span class="badge-pill">● Recibido</span></td>
+              <td>
+                <div class="action-row">
+                  <a href="#detalle-fallback" class="btn-outline">Ver detalle</a>
+                  <a href="#modificar-fallback" class="btn-primary">Modificar</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="eyebrow" style="margin-bottom:2px;">Azxx3</span>
+                <strong>El Principito • Edición Ilustrada</strong>
+              </td>
+              <td>Sede SJL</td>
+              <td><span class="badge-modified">● Modificado</span></td>
+              <td>
+                <div class="action-row">
+                  <a href="#detalle-fallback" class="btn-outline">Ver detalle</a>
+                  <a href="#modificar-fallback" class="btn-primary">Modificar</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         VISTA 4: RESERVA (Formulario y Confirmación)
+         ========================================== -->
+    <section id="vista-reserva" class="view">
+      <div class="page-header">
+        <span class="eyebrow">SOLICITUD DE PRÉSTAMO O SALA</span>
+        <h1>Completa tu reserva</h1>
+        <p class="subtitle">Selecciona la sede, rango de edad y franja horaria para registrar tu solicitud.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-body">
+            <div class="card-top-row">
+              <span class="badge-pill" id="res-tipo-badge">● LIBRO / SALA</span>
+              <span class="status-available">● Disponible</span>
+            </div>
+            <h3 id="res-titulo">Clean Code • 1.ª Edición</h3>
+            <p class="card-desc" id="res-subtitulo">Selecciona sede y horario de recojo o ingreso.</p>
+
+            <form id="form-reserva">
+              <div class="form-group">
+                <label for="input-recurso">LIBRO / EDICIÓN O SALA</label>
+                <input type="text" id="input-recurso" value="Clean Code • 1.ª Edición" required>
+              </div>
+
+              <div class="form-group">
+                <label for="input-sede">SEDE DE BIBLIOTECA</label>
+                <select id="input-sede" required>
+                  <option value="San Isidro">Sede San Isidro</option>
+                  <option value="San Miguel">Sede San Miguel</option>
+                  <option value="SJL">Sede SJL</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="input-edad">RANGO DE EDAD</label>
+                <select id="input-edad" required>
+                  <option value="Mayores de 18 años">Mayores de 18 años</option>
+                  <option value="Menores de 18 años">Menores de 18 años</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="input-hora">RANGO DE HORA</label>
+                <select id="input-hora" required>
+                  <option value="09:00 – 11:00">09:00 – 11:00</option>
+                  <option value="11:00 – 13:00">11:00 – 13:00</option>
+                  <option value="14:00 – 16:00">14:00 – 16:00</option>
+                  <option value="16:00 – 19:00">16:00 – 19:00</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="input-solicitante">NOMBRE DEL LECTOR</label>
+                <input type="text" id="input-solicitante" placeholder="Ej. Mateo Ríos" required>
+              </div>
+
+              <button type="submit" class="btn-primary">Confirmar solicitud →</button>
+            </form>
+          </div>
+        </article>
+
+        <article class="card" aria-live="polite">
+          <div class="card-body">
+            <span class="eyebrow">COMPROBANTE GENERADO</span>
+            <h3>Estado de la solicitud</h3>
+            <p class="card-desc" id="ticket-info-texto">Al enviar el formulario, se asignará automáticamente tu código correlativo (Azxx...) en estado Pendiente.</p>
+
+            <div id="ticket-caja" class="ticket-box">
+              <div class="card-top-row">
+                <span class="label-mini">CÓDIGO DE LIBRO / SOLICITUD</span>
+                <strong id="tk-cod" style="color: var(--primary); font-size: 1rem;">Azxx4</strong>
+              </div>
+              <p><strong>Libro / Edición:</strong> <span id="tk-rec">Por confirmar</span></p>
+              <p><strong>Sede:</strong> <span id="tk-sede">Sede San Isidro</span></p>
+              <p><strong>Rango de edad:</strong> <span id="tk-edad">Mayores de 18 años</span></p>
+              <p><strong>Rango horario:</strong> <span id="tk-hora">09:00 – 11:00</span></p>
+              <p><strong>Lector:</strong> <span id="tk-nom">-</span></p>
+              <div style="margin-top: 12px;">
+                <span class="badge-pending">● Estado: Pendiente</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
